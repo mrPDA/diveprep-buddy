@@ -36,4 +36,6 @@ jobs:
 
       - name: Test suite audit
         run: npm run test:audit
-        continue-on-error: true
+
+      - name: Evidence bundle check
+        run: npm run evidence:check
