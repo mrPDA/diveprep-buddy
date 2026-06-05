@@ -13,6 +13,7 @@ Agents for **building** the MVP.
 | UX Implementation | `ux-implementation-agent.md` | Screens from ux-flow.md |
 | Mobile Viewport | `mobile-viewport-agent.md` | Safe area, notches, PWA layout, touch targets |
 | Test Engineer | `test-engineer-agent.md` | **Auto at session end**: verify, audit, write/prune tests |
+| Code Reviewer | `code-reviewer-agent.md` | Structured review of diff/scope: correctness, safety, tests, architecture |
 | QA | `qa-agent.md` | Manual matrix (mobile/offline); sign-off after verify green |
 | Habr Article | `habr-article-agent.md` | Черновик статьи на Хабр для привлечения бета-тестеров (артефакты — в `article/`, gitignored) |
 
@@ -28,7 +29,7 @@ Agents for **building** the MVP.
 ## Principles
 
 1. MVP scope from `docs/research/task-breakdown.md` is default.
-2. Checklist logic in `src/content/templates/`, not UI components.
+2. Checklist content in `src/content/locales/{en,ru}/templates/` (split files; bundle is generated via `npm run content:assemble`), not UI components.
 3. Security & Safety before any public deploy.
 4. Log decisions in `agent-runs/` **only on user request**.
 5. **Persistent memory**: every agent attaches to n4l at session start (`notes_attach` → `notes_resume_context`) and saves a `notes_handoff_save` before ending. Full workflow: [`docs/notesforllm-workflow.md`](../docs/notesforllm-workflow.md).
