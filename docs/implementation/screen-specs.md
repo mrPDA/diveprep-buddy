@@ -69,6 +69,13 @@ Back navigation:
 
 **Row:** full-width tap target, checkbox + label + optional hint (collapsed/expand).
 
+**Rental gear inspection subsection:**
+
+- Rendered only when `rentalGear === true` and rental items exist.
+- The hide checkbox means: `Rental gear inspected — hide these checks`.
+- When hidden, rental inspection items are intentionally excluded from visible progress and summary counts. This treats the hide action as an explicit user decision that those rental-specific checks were already reviewed at the shop.
+- Core/base gear items remain visible; hiding rental inspection never removes the base BCD / regulator / weights reminders.
+
 **Actions:**
 
 - Secondary: `Reset checklist`

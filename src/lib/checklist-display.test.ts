@@ -58,7 +58,7 @@ describe('getVisibleChecklistItems', () => {
     expect(getVisibleChecklistItems(checklist(items, false))).toHaveLength(2)
   })
 
-  it('hides rental items when rental section is hidden', () => {
+  it('excludes shop-inspected rental items from visible progress when hidden', () => {
     const items = [item('mask'), item('rental-mask-condition')]
     const visible = getVisibleChecklistItems(checklist(items, true))
     expect(visible.map((i) => i.id)).toEqual(['mask'])

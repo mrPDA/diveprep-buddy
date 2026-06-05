@@ -50,7 +50,10 @@ export interface ComposedChecklist {
   context: DiveContext
   items: ChecklistItemState[]
   generatedAt: string
-  /** When true, rental inspection items are hidden from the checklist view. */
+  /**
+   * User explicitly marked rental gear as already inspected at the shop.
+   * Hidden rental inspection items are excluded from visible progress/summary counts.
+   */
   rentalSectionHidden?: boolean
 }
 

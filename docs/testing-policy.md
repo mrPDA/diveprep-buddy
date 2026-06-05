@@ -15,11 +15,15 @@ Before ending any session that changed `src/`, `scripts/`, or `src/content/`:
 ```bash
 npm run verify          # test + build — must pass
 npm run test:audit      # hygiene check — fix warnings if actionable
+npm run evidence:check  # traceability + targeted mutation/fault check
 ```
 
 Then save `notes_test_run_checkpoint(...)` in n4l with suite result.
 
 **Do not commit or hand off** with failing `npm run verify`.
+
+For changes that affect core-flow behavior, safety copy, persistence, or testing
+policy, also update `docs/testing/evidence/` and run `npm run evidence:check`.
 
 ---
 
@@ -72,7 +76,8 @@ npm run test:audit
 | 2 | Checklist engine + content tools | Vitest | Test Engineer |
 | 3 | Content bundle structure EN/RU | Vitest | Checklist Content |
 | 4 | Build / types | `tsc` + Vite | Frontend Engineer |
-| 5 | Manual mobile + offline | QA matrix | QA Agent |
+| 5 | Evidence bundle + targeted mutation/fault | `npm run evidence:check` | Test Engineer |
+| 6 | Manual mobile + offline | QA matrix | QA Agent |
 
 No Playwright until user approves — manual QA covers UI flows for MVP.
 
@@ -117,6 +122,7 @@ src/lib/**/*.test.ts       unit tests (co-located)
 src/test/                  cross-cutting: safety-rules, bundle, safety-copy
 scripts/*.test.mjs         node script tests
 src/test/safety-rules.ts   forbidden phrases (shared with tests)
+docs/testing/evidence/     Test-SDD-lite, matrix, verify reports
 vitest.config.ts
 ```
 
